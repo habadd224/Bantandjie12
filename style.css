@@ -1,0 +1,251 @@
+/* VARIABLES GLOBALES (Charte graphique Autohero claire) */
+:root {
+    --bg-light: #f4f6f9;
+    --bg-card: #ffffff;
+    --text-main: #1a1a24;
+    --red-neon: #ff001e;
+    --border-color: #e2e8f0;
+    --text-muted: #64748b;
+    --transition-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* REINITIALISATION CONFIGURATION GENERALE */
+* { 
+    box-sizing: border-box; 
+    margin: 0; 
+    padding: 0;
+    -webkit-tap-highlight-color: transparent; /* Élimine le carré bleu de sélection sur Android/Samsung */
+}
+
+body { 
+    background-color: var(--bg-light); 
+    color: var(--text-main); 
+    font-family: 'Montserrat', sans-serif; 
+    overflow-x: hidden;
+}
+
+/* ENTÊTE DE PAGE FIXE */
+header { 
+    background: #ffffff; 
+    /* background: url('uploads/1779043880_principal.jpg'); */
+    padding: 12px 5%; 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+    position: sticky; 
+    top: 0; 
+    z-index: 1000; 
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05); 
+}
+
+.brand-block { display: flex; flex-direction: column; }
+.logo-box { border: 2px solid var(--text-main); padding: 4px 10px; border-radius: 4px; font-weight: 900; font-size: 18px; text-transform: uppercase; cursor: pointer; letter-spacing: 0.5px; }
+.logo-box span { color: var(--red-neon); }
+.phone-sub { font-size: 10px; color: var(--text-muted); margin-top: 2px; font-family: monospace; font-weight: 600; }
+
+/* MENU DESKTOP (Masqué automatiquement sur mobile) */
+.nav-desktop { display: flex; gap: 22px; }
+.nav-desktop a { color: var(--text-muted); text-decoration: none; font-weight: 700; font-size: 12px; text-transform: uppercase; padding: 5px 0; transition: color 0.2s ease; }
+.nav-desktop a:hover, .nav-desktop a.active { color: var(--text-main); border-bottom: 2px solid var(--red-neon); }
+
+.header-right { display: flex; align-items: center; gap: 20px; }
+.header-icons { display: flex; align-items: center; gap: 15px; }
+.icon-link { color: var(--text-main); text-decoration: none; position: relative; font-size: 18px; }
+.badge-count { position: absolute; top: -5px; right: -8px; background: var(--red-neon); color: #ffffff; font-size: 9px; font-weight: bold; border-radius: 50%; width: 15px; height: 15px; display: flex; align-items: center; justify-content: center; }
+
+/* BOUTON BURGER INTERACTIF (|||) */
+.burger-menu-btn {
+    display: none;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 22px;
+    height: 16px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    z-index: 1100;
+}
+.burger-menu-btn span {
+    width: 100%;
+    height: 2.5px;
+    background-color: var(--text-main);
+    border-radius: 2px;
+    transition: all 0.3s var(--transition-smooth);
+}
+
+/* ANIMATION BURGER EN "X" AU CLIC */
+.burger-menu-btn.active span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.burger-menu-btn.active span:nth-child(2) { opacity: 0; }
+.burger-menu-btn.active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* MENU SIDEBAR MOBILE (Glisse depuis la droite) */
+.mobile-sidebar {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 270px;
+    height: 100vh;
+    background: #ffffff;
+    z-index: 1050;
+    box-shadow: -5px 0 25px rgba(0,0,0,0.1);
+    transition: right 0.3s var(--transition-smooth);
+    padding: 90px 25px 30px 25px;
+}
+.mobile-sidebar.open { right: 0; }
+.nav-mobile { display: flex; flex-direction: column; gap: 20px; }
+.nav-mobile a { color: var(--text-main); text-decoration: none; font-size: 14px; font-weight: 700; text-transform: uppercase; padding: 10px 0; border-bottom: 1px solid var(--border-color); }
+.nav-mobile a.active { color: var(--red-neon); }
+
+/* HERO BANNER */
+.hero { text-align: center; padding: 50px 20px; background: #ffffff; border-bottom: 1px solid var(--border-color); }
+.hero h1 { font-size: 28px; font-weight: 900; text-transform: uppercase; margin-bottom: 10px; }
+.hero h1 span { color: var(--red-neon); }
+.hero p { color: var(--text-muted); font-size: 13px; max-width: 600px; margin: 0 auto 25px auto; font-weight: 600; line-height: 1.5; }
+.btn-all-stock { display: inline-block; background: var(--red-neon); color: #fff; text-decoration: none; padding: 12px 28px; font-size: 11px; font-weight: 700; text-transform: uppercase; border-radius: 4px; transition: transform 0.2s ease; }
+.btn-all-stock:active { transform: scale(0.95); }
+
+/* DESIGN DES SECTIONS */
+.section-container { max-width: 1200px; margin: 35px auto 60px auto; padding: 0 20px; }
+.section-title { font-size: 16px; font-weight: 900; text-transform: uppercase; margin-bottom: 20px; display: flex; align-items: center; gap: 10px; letter-spacing: 0.5px; }
+.section-title::before { content: ''; display: inline-block; width: 5px; height: 15px; background: var(--red-neon); }
+
+/* GRILLE DES MARQUES */
+.brand-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px; margin-bottom: 40px; }
+.brand-card { background: #fff; border: 1px solid var(--border-color); border-radius: 6px; padding: 14px; text-align: center; font-weight: 700; text-transform: uppercase; font-size: 12px; text-decoration: none; color: var(--text-main); transition: all 0.2s ease; }
+.brand-card:active { background: var(--text-main); color: #fff; }
+
+/* GRILLE DES VOITURES (ÉCHANTILLONS) */
+.catalog-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; }
+.car-card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 8px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 4px 15px rgba(0,0,0,0.02); }
+
+/* CONTENEUR IMAGE & TRANSITION DE ZOOM FLUIDE */
+.image-box { position: relative; width: 100%; height: 210px; background: #e2e8f0; overflow: hidden; }
+.car-img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s var(--transition-smooth); }
+
+/* Déclenchement du zoom fluide au survol et au toucher (Pour écran Samsung) */
+.car-card:hover .car-img, .car-card:active .car-img {
+    transform: scale(1.06);
+}
+
+.badge-floating { position: absolute; top: 12px; left: 12px; background: var(--text-main); color: #fff; font-size: 9px; font-weight: 700; text-transform: uppercase; padding: 4px 10px; border-radius: 3px; }
+
+/* INFORMATIONS DE LA CARTE */
+.car-info { padding: 18px; flex-grow: 1; display: flex; flex-direction: column; justify-content: space-between; }
+.car-name { font-size: 16px; font-weight: 900; margin-collapse: collapse; margin-bottom: 8px; text-transform: uppercase; }
+.car-tech-info { font-size: 12px; color: var(--text-muted); margin-bottom: 15px; }
+
+.card-footer { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--border-color); padding-top: 14px; gap: 10px; flex-wrap: wrap; }
+.price-amount { font-size: 16px; font-weight: 900; font-family: monospace; color: var(--text-main); }
+.card-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.btn-action-secondary { background: #ffffff; color: var(--text-main); border: 1px solid var(--border-color); padding: 8px 12px; border-radius: 6px; font-size: 11px; font-weight: 700; text-transform: uppercase; cursor: pointer; transition: background-color 0.2s ease, transform 0.2s ease; }
+.btn-action-secondary:hover { background: #f4f6f9; transform: translateY(-1px); }
+.btn-action-buy { background: var(--text-main); color: #fff; text-decoration: none; padding: 9px 18px; font-size: 11px; font-weight: 700; text-transform: uppercase; border-radius: 4px; transition: background-color 0.2s ease; }
+.btn-action-buy:active, .btn-action-buy:hover { background: var(--red-neon); }
+
+.no-cars-msg { grid-column: 1/-1; text-align: center; color: var(--text-muted); padding: 40px 0; font-weight: bold; background: #ffffff; border: 1px dashed var(--border-color); border-radius: 6px; font-size: 13px; }
+
+footer { background: #ffffff; border-top: 1px solid var(--border-color); padding: 25px; text-align: center; color: var(--text-muted); font-size: 11px; font-weight: bold; }
+
+/* RESPONSIVE DESIGN SPECIFIQUE POUR SMARTPHONES (SAMSUNG GALAXY, ETC.) */
+@media (max-width: 768px) {
+    header { padding: 12px 18px; }
+    .nav-desktop { display: none; } /* Masque le menu horizontal standard */
+    .burger-menu-btn { display: flex; } /* Active le bouton ||| */
+    
+    .hero { padding: 35px 15px; }
+    .hero h1 { font-size: 22px; }
+    
+    .brand-grid { grid-template-columns: repeat(3, 1fr); gap: 8px; } /* 3 colonnes compactes pour les marques sur écran mobile */
+    .catalog-grid { grid-template-columns: 1fr; gap: 20px; } /* Affichage en liste verticale propre pour les voitures */
+    .image-box { height: 190px; }
+}
+
+/* Le conteneur principal de la bannière */
+.hero-banner {
+    position: relative;
+    width: 100%;
+    min-height: 450px; /* Ajuste la hauteur selon tes préférences */
+    background-color: #f4f6f9;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start; /* Aligne le contenu vers le haut */
+    overflow: hidden;
+}
+
+/* L'image de la voiture positionnée en arrière-plan */
+.banner-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Permet à l'image de bien remplir l'espace sans se déformer */
+    z-index: 1; /* Reste au premier niveau (derrière le texte) */
+}
+
+/* La boîte contenant le texte (superposée au-dessus de l'image) */
+.banner-overlay {
+    position: relative;
+    z-index: 2; /* Passe au-dessus de l'image (z-index supérieur) */
+    text-align: center;
+    margin-top: 40px; /* Espace le texte depuis le haut de l'écran */
+    padding: 20px;
+    /* Optionnel : un léger dégradé derrière le texte si tu veux maximiser la lisibilité */
+    background: rgba(255, 255, 255, 0.39); 
+    backdrop-filter: blur(4px); /* Petit effet de flou moderne sous le texte */
+    border-radius: 8px;
+}
+
+/* Style des textes */
+.banner-overlay h1 {
+    font-size: 28px;
+    font-weight: 900;
+    color: #1a1a24;
+    text-transform: uppercase;
+    margin-bottom: 15px;
+    letter-spacing: 0.5px;
+}
+
+.banner-overlay h1 span {
+    color: #ff001e; /* Ton rouge néon pour le mot CONFIANCE */
+}
+
+.banner-overlay p {
+    font-size: 14px;
+    color: #1a1a24;
+    line-height: 1.6;
+    font-weight: 600;
+    margin-bottom: 25px;
+}
+
+/* Style du bouton rouge */
+.btn-banner {
+    display: inline-block;
+    background: #ff001e;
+    color: #ffffff;
+    padding: 14px 28px;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 4px;
+    box-shadow: 0 4px 15px rgba(255, 0, 30, 0.3);
+    transition: transform 0.2s;
+}
+
+.btn-banner:active {
+    transform: scale(0.98);
+}
+
+/* Version Mobile (Smartphone) */
+@media (max-width: 768px) {
+    .hero-banner {
+        min-height: 350px;
+    }
+    .banner-overlay h1 {
+        font-size: 20px;
+    }
+    .banner-overlay p {
+        font-size: 12px;
+    }
+}
